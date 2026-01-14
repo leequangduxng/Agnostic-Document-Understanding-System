@@ -1,0 +1,17 @@
+torch>=1.13
+torchvision
+transformers
+timm
+
+numpy
+pandas
+pyyaml
+tqdm
+
+pillow
+opencv-python
+pytesseract
+
+pytest
+black
+flake8

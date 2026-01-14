@@ -1,0 +1,72 @@
+# ================================
+# Default experiment configuration
+# ================================
+
+# ----------------
+# Model settings
+# ----------------
+model:
+  name: document_transformer
+  hidden_dim: 256
+  num_heads: 8
+  num_layers: 4
+  dropout: 0.1
+
+  visual_encoder:
+    type: swin
+    model_name: swin_small_patch4_window7_224
+    pretrained: true
+    patch_size: 4
+    out_dim: 256
+
+  sparse_attention:
+    enabled: true
+    type: basic   # placeholder, can be longformer / bigbird later
+
+# ----------------
+# Training settings
+# ----------------
+train:
+  batch_size: 2
+  epochs: 5
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  num_workers: 2
+  device: auto   # auto | cpu | cuda
+
+# ----------------
+# Dataset settings
+# ----------------
+data:
+  image_root: data/sample/images
+  train_file: data/sample/train.jsonl
+  val_file: data/sample/val.jsonl
+
+  max_regions: 128
+  region_types:
+    - header
+    - paragraph
+    - table
+    - key
+    - value
+    - footer
+
+# ----------------
+# OCR settings
+# ----------------
+ocr:
+  engine: tesseract
+  language: eng
+
+# ----------------
+# Logging & output
+# ----------------
+logging:
+  log_dir: outputs/logs
+  checkpoint_dir: outputs/checkpoints
+  log_interval: 10
+
+# ----------------
+# Reproducibility
+# ----------------
+seed: 42

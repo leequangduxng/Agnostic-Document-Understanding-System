@@ -1,0 +1,8 @@
+version: "3.8"
+services:
+  adu:
+    build: .
+    container_name: adu
+    volumes:
+      - .:/app
+    tty: true
